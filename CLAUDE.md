@@ -40,4 +40,29 @@ JSON-based webservice API modeled after Odoo's In-App Purchase (IAP) architectur
 
 ## Architecture
 
-[To be documented as the codebase develops]
+Hybrid architecture with:
+- **FastAPI AI Service**: Handles document processing, predictions, reconciliation
+- **Odoo Connector Module**: Thin client module that integrates with Odoo V19
+
+See detailed documentation:
+- `TECHNICAL_ARCHITECTURE.md` - Full technical architecture
+- `ARCHITECTURE_EVALUATION.md` - Architecture decision rationale
+- `MODULE_UPDATE_DEPLOYMENT_STRATEGY.md` - Odoo module deployment and updates
+
+## Module Update Scripts
+
+Update scripts are located in `scripts/`:
+- `update_bookkeeping_ai.sh` - Main update script for on-premise deployments
+- `update_orchestrator.py` - Python orchestrator for SaaS rolling updates
+
+Usage:
+```bash
+# On-premise single database update
+./scripts/update_bookkeeping_ai.sh --version 19.0.1.2.0 --database mydb
+
+# Multi-database update
+./scripts/update_bookkeeping_ai.sh --version 19.0.1.2.0 --databases "db1,db2,db3"
+
+# SaaS rolling update
+python scripts/update_orchestrator.py --version 19.0.1.2.0 --management-db <url>
+```
